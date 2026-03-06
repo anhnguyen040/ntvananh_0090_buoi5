@@ -1,42 +1,23 @@
-const categories = [
-  {
-    id: 7,
-    name: "Clothes",
-    slug: "clothes",
-    image: "https://i.imgur.com/QkIa5tT.jpeg",
-    creationAt: new Date(),
-    updatedAt: new Date(),
-    isDeleted: false
-  },
-  {
-    id: 8,
-    name: "Electronics",
-    slug: "electronics",
-    image: "https://i.imgur.com/ZANVnHE.jpeg",
-    creationAt: new Date(),
-    updatedAt: new Date(),
-    isDeleted: false
-  }
+// utils/data.js
+let roles = [
+    { id: "r1", name: "Admin", description: "Quản trị hệ thống", createdAt: new Date() },
+    { id: "r2", name: "User", description: "Người dùng cơ bản", createdAt: new Date() }
 ];
 
-const products = [
-  {
-    id: 1,
-    title: "Áo thun",
-    price: 100,
-    category: { id: 7 },
-    isDeleted: false
-  },
-  {
-    id: 2,
-    title: "Laptop",
-    price: 1000,
-    category: { id: 8 },
-    isDeleted: false
-  }
+let users = [
+    { 
+        id: "1", 
+        username: "admin", 
+        password: "123", 
+        email: "admin@gmail.com", 
+        fullName: "Administrator", 
+        avatarUrl: "https://i.sstatic.net/l60Hf.png",
+        status: true,
+        role: "r1",
+        loginCount: 0,
+        isDeleted: false,
+        createdAt: new Date()
+    }
 ];
 
-module.exports = {
-  categories,
-  products
-};
+module.exports = { users, roles };

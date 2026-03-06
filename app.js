@@ -1,13 +1,16 @@
-var createError = require('http-errors');
+// app.js
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+var indexRouter = require('./routes/index');
+var usersRouter = require('./routes/users');
+var categoriesRouter = require('./routes/categories'); // Dùng cho Roles
 
-var app = express();
+var app = express(); // Khởi tạo app
 
-// view engine setup
+// View engine setup (theo lệnh generator bạn đã chạy)
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'pug');
 
@@ -17,21 +20,10 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-//domain:port/api/v1/products
-//domain:port/api/v1/users
-//domain:port/api/v1/categories
-//domain:port/api/v1/roles
+// Đăng ký routes
+app.use('/', indexRouter);
+app.use('/users', usersRouter);
+app.use('/roles', categoriesRouter);
 
-app.use('/', require('./routes/index'));
-app.use('/api/v1/users', require('./routes/users'));
-app.use('/api/v1/products', require('./routes/products'))
-app.use('/api/v1/categories', require('./routes/categories'));
-
-// catch 404 and forward to error handler
-app.use(function (err, req, res, next) {
-  res.status(err.status || 500).json({
-    message: err.message || 'INTERNAL SERVER ERROR'
-  });
-});
-
+// Export app để bin/www có thể nhận diện được
 module.exports = app;
